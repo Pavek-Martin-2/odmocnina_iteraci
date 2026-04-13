@@ -1,0 +1,44 @@
+jak udelat "programovatelnou" kalkulacku z neprogramovatelny kalkulacky
+vypocet cisla PI iteraci
+inspirovano knizkou autora - Jiri Mrazek, Hry z kalkulatory
+vyskouseno na kalkulacce - Casio fx-991CE X
+---------------------------------------------------------------------------------
+
+0 sto A
+1 sto B
+
+A+(4/B)-(4\(B+2)sto A
+[AC]
+B+4 sto B
+[AC]
+
+2x joystick nahoru, pro vyvolani historie vypoctu
+potom editovat radek historie a pridat na konec dvojtecku a to co je zatim tzn. :B+4 sto B
+A+(4/B)-(4\(B+2))->A:B+4 sto B
+
+dvojtecka funguje jako odelovac dvou samostatnych vypoctu, zapsanych ale na jednom radku a oddelenych prave dvojteckou !
+
+a mackat porad rovna se
+na dispeji se budou porad dokola stridat dva vypocty (jakoby ve smycce)
+
+A+(4/B)-(4\(B+2))->A
+B+4->B
+
+atd.
+
+cim bude vyssi hodnota "B+4->B" tim bude PI presnejsi
+nutno dotat ze z mackani (=) drive upadne ruka drive nezli se obevi nejaky uspokojivy vysledek
+3,14.. se na displeji obevi poprve kdy je hodnota B=1253
+
+kontrolni program pro PowerShell 5.1 muze vypadat treba takto
+
+$c = 1
+$p = 0
+
+for ( $i = 1; $i -le 1000; $i++ ) {     
+$p = $p + (4 / $c) - (4 / ($c + 2))
+echo $p
+$c = $c + 4
+echo $c
+}
+
